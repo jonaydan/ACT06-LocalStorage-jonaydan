@@ -72,9 +72,11 @@ function afficherProduits() {
 // Fonction pour charger le panier depuis le localStorage
 function chargerPanier() {
   const panierString = localStorage.getItem('panier');
-  if (panierString !== null) {
-    panierUtilisateur = JSON.parse(panierString);
-  } else {
+  try {
+    // try/catch : données corrompues dans le localStorage ne doivent pas bloquer la page
+    panierUtilisateur = panierString !== null ? JSON.parse(panierString) : [];
+  } catch (error) {
+    console.error('Panier illisible dans le localStorage :', error);
     panierUtilisateur = [];
   }
   afficherPanier();
