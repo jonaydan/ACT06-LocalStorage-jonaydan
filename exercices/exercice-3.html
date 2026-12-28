@@ -31,9 +31,12 @@
       // Fonction pour charger les tâches depuis le localStorage
       function chargerTaches() {
         const tachesString = localStorage.getItem('taches');
-        if (tachesString !== null) {
-          taches = JSON.parse(tachesString);
-        } else {
+        try {
+          // try/catch : si le localStorage contient des données invalides,
+          // l'application ne doit pas planter au démarrage
+          taches = tachesString !== null ? JSON.parse(tachesString) : [];
+        } catch (error) {
+          console.error('Tâches illisibles dans le localStorage :', error);
           taches = [];
         }
         afficherTaches();
